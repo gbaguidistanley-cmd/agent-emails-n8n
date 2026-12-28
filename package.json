@@ -1,0 +1,13 @@
+{
+  "name": "agent-emails-n8n",
+  "version": "1.0.0",
+  "description": "Agent n8n qui trie les e-mails et prépare des réponses validées par une personne",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "construire": "node workflow/construire.mjs"
+  }
+}
