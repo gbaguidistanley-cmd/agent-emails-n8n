@@ -8,6 +8,7 @@
   "engines": { "node": ">=20" },
   "scripts": {
     "test": "node --test tests/*.test.mjs",
-    "construire": "node workflow/construire.mjs"
+    "construire": "node workflow/construire.mjs",
+    "evaluer": "node evaluation/evaluer.mjs"
   }
 }

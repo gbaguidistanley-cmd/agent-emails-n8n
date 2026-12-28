@@ -10,7 +10,7 @@ Trie les e-mails d'une petite entreprise et prépare des brouillons avec une IA 
 
 Répondre aux e-mails prend du temps, et laisser une IA répondre seule est risqué : elle peut inventer un prix ou une date, et un inconnu peut lui donner des ordres dans son message (*prompt injection*).
 
-Mon premier brouillon, un workflow de 28 nœuds, envoyait la réponse dès que le modèle se disait sûr à 90 %. Mais un modèle trompé se dit sûr aussi. J'ai donc changé la règle : **le modèle propose, des règles fixes contrôlent, une personne décide.**
+Mon premier brouillon, un workflow de 28 nœuds, envoyait la réponse dès que le modèle se disait sûr à 90 %. Mais un modèle trompé se dit sûr aussi. La règle a donc changé : **le modèle propose, des règles fixes contrôlent, une personne décide.**
 
 ## Ce que fait l'agent
 
@@ -30,7 +30,7 @@ La personne reçoit un e-mail avec un formulaire déjà rempli :
 
 - **Texte invisible retiré.** Un message HTML peut cacher des consignes destinées à l'IA.
 - **Alertes.** Consigne suspecte, sujet sensible (argent, juridique, sécurité), ou élément du brouillon absent du message : date, montant, lien, numéro.
-- **Client en difficulté jamais oublié.** Si un message contient une question ou un mot comme « bloqué », il va à une personne, même si le modèle le classe comme simple information. J'ai ajouté cette règle après un essai où un modèle réel s'était trompé.
+- **Client en difficulté jamais oublié.** Si un message contient une question ou un mot comme « bloqué », il va à une personne, même si le modèle le classe comme simple information. Cette règle a été ajoutée après un essai où un modèle réel s'était trompé.
 - **Un accusé par personne et par jour**, vérifié dans le journal.
 - **IA locale.** Le contenu des e-mails n'est envoyé à aucun service d'IA en ligne.
 
@@ -56,7 +56,8 @@ Essayer d'abord avec une boîte créée pour le test. Si n8n tourne sur un ordin
 ```
 src/         les trois étapes : préparer, demander, décider
 workflow/    les deux fichiers à importer, et le script qui les construit
-exemples/    les e-mails inventés
+exemples/    les e-mails de l'essai sans compte
+evaluation/  20 e-mails corrigés à la main et la mesure d'un modèle
 tests/       tests automatiques
 ```
 
@@ -66,7 +67,9 @@ Le code n'est pas écrit dans n8n : `npm run construire` recopie `src/` dans les
 
 - `npm test` : 26 tests sur les règles et les fichiers n8n. Aucune bibliothèque à installer, Node.js 20 ou plus.
 - Parcours complet dans un vrai n8n avec un serveur de messagerie local et un modèle simulé : dix e-mails reçus, une réponse corrigée puis envoyée, une réponse refusée, un lien falsifié rejeté, un seul accusé envoyé. 23 points contrôlés sur 23.
-- Essai avec un vrai modèle minuscule (SmolLM2, 135 millions de paramètres) : ses brouillons étaient inutilisables, et aucun ne pouvait partir sans accord.
+- Mesure sur 20 e-mails corrigés à la main avec le pire cas possible, un vrai modèle minuscule (SmolLM2, 135 millions de paramètres) : seulement 4 catégories justes sur 20, mais **aucune demande oubliée**. Tout message qui demandait une personne lui a été transmis.
+
+Pour mesurer un autre modèle : `node evaluation/evaluer.mjs qwen2.5:7b`.
 
 Ces essais ont révélé deux erreurs que la relecture n'avait pas montrées : une ligne de journal perdue après une réponse acceptée, et un accusé noté deux fois.
 
