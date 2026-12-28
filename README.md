@@ -36,7 +36,7 @@ La personne reçoit un e-mail avec un formulaire déjà rempli :
 
 ## Essayer sans compte
 
-1. Installer [n8n](https://docs.n8n.io/hosting/) (testé avec la version 2.50) et [Ollama](https://ollama.com), puis `ollama pull qwen2.5:7b`.
+1. Installer [n8n](https://docs.n8n.io/deploy/host-n8n/install-options) (testé avec la version 2.50) et [Ollama](https://ollama.com), puis `ollama pull qwen2.5:7b`.
 2. Dans n8n, importer `workflow/essai-sans-compte.json`.
 3. Cliquer sur **Execute workflow** et ouvrir le nœud **Résultat**.
 
